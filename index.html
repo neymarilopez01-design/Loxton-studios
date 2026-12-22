@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<meta name="description" content="Loxton Studios is an independent game development studio founded by Jeanney Lopez.">
+
+<title>Loxton Studios | Official Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #090b14;
+  color: #f4f4ff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,16,32,0.96);
+  border-bottom: 1px solid #252640;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #8585ff;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #c5c5dc;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  color: #8585ff;
+}
+
+.hero {
+  min-height: 78vh;
+  padding: 110px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 80% 30%, #38307855, transparent 50%),
+    radial-gradient(ellipse at 10% 90%, #282d6650, transparent 50%);
+}
+
+.tag {
+  color: #9999ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 10vw, 90px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: #8585ff;
+}
+
+.hero p {
+  color: #aaaabd;
+  max-width: 550px;
+  margin-top: 25px;
+}
+
+section {
+  padding: 85px 8%;
+  scroll-margin-top: 85px;
+}
+
+.section-tag {
+  color: #8585ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: clamp(30px, 5vw, 45px);
+  margin-bottom: 15px;
+}
+
+.description {
+  color: #aaaabd;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+/* FEATURED GAME */
+
+.featured {
+  background: #0d1020;
+}
+
+.featured-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid #303052;
+  border-radius: 14px;
+  background: #171a2b;
+  margin-top: 30px;
+}
+
+.featured-art {
+  min-height: 290px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle, #5149a077, transparent 65%),
+    #171a2b;
+}
+
+.featured-art svg {
+  width: 150px;
+  height: 150px;
+}
+
+.featured-info {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-info h3 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.featured-info p {
+  color: #aaaabd;
+}
+
+.status {
+  color: #83e5b2;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.status.soon {
+  color: #aaaaff;
+}
+
+.game-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 22px;
+  padding: 12px 18px;
+  background: #8585ff;
+  color: #090b14;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
+
+.game-link:hover {
+  background: #aaaaff;
+  transform: translateY(-2px);
+}
+
+/* GAMES */
+
+.games {
+  background: #090b14;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.game-card {
+  background: #171a2b;
+  border: 1px solid #292b48;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.25s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: #8585ff;
+}
+
+.game-art {
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle, #5149a055, #171a2b 70%);
+}
+
+.game-art svg {
+  width: 90px;
+  height: 90px;
+}
+
+.game-info {
+  padding: 23px;
+}
+
+.game-info h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.game-info p {
+  color: #aaaabd;
+  font-size: 14px;
+}
+
+.coming-soon {
+  margin-top: 20px;
+  color: #9999ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* ANNOUNCEMENTS */
+
+.announcements {
+  background: #0d1020;
+}
+
+.announcement-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 30px;
+  max-width: 850px;
+}
+
+.announcement {
+  padding: 24px;
+  background: #171a2b;
+  border: 1px solid #292b48;
+  border-left: 3px solid #8585ff;
+  border-radius: 8px;
+}
+
+.announcement-label {
+  color: #9999ff;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.announcement h3 {
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.announcement p {
+  color: #aaaabd;
+  font-size: 14px;
+}
+
+/* DEVELOPMENT */
+
+.development {
+  background:
+    radial-gradient(ellipse at 80% 50%, #37316a33, transparent 55%);
+}
+
+.dev-list {
+  max-width: 750px;
+  margin-top: 30px;
+  display: grid;
+  gap: 15px;
+}
+
+.dev-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 23px;
+  background: #141728;
+  border: 1px solid #303052;
+  border-radius: 9px;
+}
+
+.dev-item h3 {
+  font-size: 17px;
+}
+
+.dev-item p {
+  color: #9999ae;
+  font-size: 13px;
+}
+
+.dev-status {
+  color: #aaaaff;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* CREATOR */
+
+.creator {
+  background: #0d1020;
+}
+
+.creator-card {
+  max-width: 700px;
+  padding: 30px;
+  border: 1px solid #38365f;
+  border-radius: 12px;
+  background: #141728;
+  margin-top: 25px;
+}
+
+.creator-card h3 {
+  font-size: 27px;
+}
+
+.creator-role {
+  color: #9999ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 8px 0 20px;
+}
+
+.creator-card p {
+  color: #b8b8cb;
+}
+
+/* ABOUT */
+
+.about {
+  background: #090b14;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #0d1020;
+}
+
+.contact-card {
+  max-width: 700px;
+  padding: 30px;
+  margin-top: 25px;
+  border: 1px solid #303052;
+  border-radius: 12px;
+  background: #171a2b;
+}
+
+.contact-card p {
+  color: #aaaabd;
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 18px;
+  color: #aaaaff;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.contact-email:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.contact-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 18px;
+  background: #8585ff;
+  color: #090b14;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
+
+.contact-button:hover {
+  background: #aaaaff;
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 7%;
+  background: #080a12;
+  border-top: 1px solid #252640;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-brand {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.footer-brand span {
+  color: #8585ff;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #9999ae;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: #8585ff;
+}
+
+.copyright {
+  color: #66667c;
+  font-size: 11px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #222438;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 90px 7%;
+  }
+
+  section {
+    padding: 70px 7%;
+  }
+
+  .featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-art {
+    min-height: 210px;
+  }
+
+  .featured-info {
+    padding: 25px;
+  }
+
+  .dev-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LOXTON <span>STUDIOS</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#featured">Featured</a>
+    <a href="#games">Games</a>
+    <a href="#news">Announcements</a>
+    <a href="#development">Development</a>
+    <a href="#creator">Founder</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="tag">INDEPENDENT GAME DEVELOPMENT</div>
+
+  <h1>
+    IMAGINE.<br>
+    CREATE.<br>
+    <span>PLAY.</span>
+  </h1>
+
+  <p>
+    Loxton Studios is an independent game development
+    studio dedicated to creating original games and
+    interactive experiences.
+  </p>
+</section>
+
+<!-- FEATURED GAME -->
+
+<section class="featured" id="featured">
+  <div class="section-tag">FEATURED RELEASE</div>
+  <h2>In the Spotlight.</h2>
+
+  <p class="description">
+    Discover the latest featured release from
+    Loxton Studios.
+  </p>
+
+  <div class="featured-card">
+
+    <div class="featured-art">
+      <svg viewBox="0 0 100 100" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M23 52L48 27L77 39L72 72L42 80L23 52Z"
+              fill="#8585ff"/>
+        <path d="M48 27L54 12L62 31"
+              stroke="#aaaaff" stroke-width="5"
+              stroke-linecap="round"/>
+        <circle cx="62" cy="45" r="4" fill="#090b14"/>
+        <path d="M25 57L12 64L32 69"
+              stroke="#aaaaff" stroke-width="4"
+              stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="featured-info">
+      <div class="status">AVAILABLE NOW</div>
+
+      <h3>Flappy Aviary 4.0</h3>
+
+      <p>
+        Experience Flappy Aviary 4.0, a game
+        developed and published by Loxton Studios.
+      </p>
+
+      <a class="game-link"
+         href="https://neymarilopez01-design.github.io/Flappy-aviary/"
+         target="_blank"
+         rel="noopener noreferrer">
+        PLAY NOW →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- GAMES -->
+
+<section class="games" id="games">
+  <div class="section-tag">OUR PROJECTS</div>
+  <h2>Our Games.</h2>
+
+  <p class="description">
+    Explore games developed by Loxton Studios,
+    including current releases and upcoming projects.
+  </p>
+
+  <div class="game-grid">
+
+    <article class="game-card">
+      <div class="game-art">
+        <svg viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <path d="M23 52L48 27L77 39L72 72L42 80L23 52Z"
+                fill="#8585ff"/>
+          <path d="M48 27L54 12L62 31"
+                stroke="#aaaaff" stroke-width="5"
+                stroke-linecap="round"/>
+          <circle cx="62" cy="45" r="4" fill="#090b14"/>
+          <path d="M25 57L12 64L32 69"
+                stroke="#aaaaff" stroke-width="4"
+                stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="game-info">
+        <div class="status">AVAILABLE NOW</div>
+        <h3>Flappy Aviary 4.0</h3>
+
+        <p>
+          Take flight in Flappy Aviary 4.0,
+          a game developed by Loxton Studios.
+        </p>
+
+        <a class="game-link"
+           href="https://neymarilopez01-design.github.io/Flappy-aviary/"
+           target="_blank"
+           rel="noopener noreferrer">
+          PLAY GAME →
+        </a>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <div class="game-art">
+        <svg viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 48L50 18L85 48"
+                stroke="#8585ff" stroke-width="7"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+          <path d="M25 43V82H75V43"
+                stroke="#8585ff" stroke-width="6"
+                stroke-linejoin="round"/>
+          <rect x="43" y="57" width="15" height="25"
+                fill="#aaaaff"/>
+          <rect x="31" y="51" width="9" height="9"
+                fill="#aaaaff"/>
+          <rect x="61" y="51" width="9" height="9"
+                fill="#aaaaff"/>
+        </svg>
+      </div>
+
+      <div class="game-info">
+        <div class="status soon">IN DEVELOPMENT</div>
+        <h3>My Housekeeper</h3>
+
+        <p>
+          An upcoming Loxton Studios project
+          currently in development.
+        </p>
+
+        <div class="coming-soon">COMING SOON</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+
+<section class="announcements" id="news">
+  <div class="section-tag">LATEST NEWS</div>
+  <h2>Studio Announcements.</h2>
+
+  <p class="description">
+    Updates and announcements from Loxton Studios.
+  </p>
+
+  <div class="announcement-list">
+
+    <article class="announcement">
+      <div class="announcement-label">GAME RELEASE</div>
+
+      <h3>Flappy Aviary 4.0 Available Now</h3>
+
+      <p>
+        Flappy Aviary 4.0 is available to play.
+        Visit the game section to access the release.
+      </p>
+    </article>
+
+    <article class="announcement">
+      <div class="announcement-label">DEVELOPMENT NEWS</div>
+
+      <h3>My Housekeeper Is in Development</h3>
+
+      <p>
+        A new project is currently being developed
+        under the Loxton Studios name. Further
+        announcements will be shared when available.
+      </p>
+    </article>
+
+    <article class="announcement">
+      <div class="announcement-label">STUDIO NEWS</div>
+
+      <h3>Welcome to Loxton Studios</h3>
+
+      <p>
+        The official Loxton Studios website is now
+        the home for studio information, game releases,
+        and project announcements.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- DEVELOPMENT UPDATES -->
+
+<section class="development" id="development">
+  <div class="section-tag">PROJECT TRACKER</div>
+  <h2>Development Updates.</h2>
+
+  <p class="description">
+    An overview of the studio's current projects
+    and their development status.
+  </p>
+
+  <div class="dev-list">
+
+    <div class="dev-item">
+      <div>
+        <h3>Flappy Aviary 4.0</h3>
+        <p>Released and available to play.</p>
+      </div>
+
+      <div class="status">RELEASED</div>
+    </div>
+
+    <div class="dev-item">
+      <div>
+        <h3>My Housekeeper</h3>
+        <p>Currently being developed.</p>
+      </div>
+
+      <div class="dev-status">IN DEVELOPMENT</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOUNDER -->
+
+<section class="creator" id="creator">
+  <div class="section-tag">STUDIO LEADERSHIP</div>
+  <h2>About the Founder.</h2>
+
+  <div class="creator-card">
+    <h3>Jeanney Lopez</h3>
+
+    <div class="creator-role">
+      FOUNDER & STUDIO CREATOR
+    </div>
+
+    <p>
+      Jeanney Lopez is the founder of Loxton Studios,
+      an independent game development studio focused
+      on creating and developing original gaming projects.
+    </p>
+
+    <p style="margin-top:15px;">
+      As the creator behind the studio, Jeanney oversees
+      its creative direction, project development, and
+      overall vision.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="section-tag">ABOUT LOXTON STUDIOS</div>
+  <h2>Our Studio.</h2>
+
+  <p class="description">
+    Loxton Studios is an independent game development
+    studio focused on original projects, creative
+    development, and interactive entertainment.
+
+    The studio continues to develop new ideas and
+    expand its collection of games.
+  </p>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="section-tag">GET IN TOUCH</div>
+  <h2>Contact Loxton Studios.</h2>
+
+  <div class="contact-card">
+    <p>
+      Have a game idea, suggestion, or studio-related
+      enquiry? Loxton Studios would love to hear from you.
+      Send us an email and share your ideas.
+    </p>
+
+    <a class="contact-email"
+       href="mailto:neymarilopez01@gmail.com">
+      neymarilopez01@gmail.com
+    </a>
+
+    <br>
+
+    <a class="contact-button"
+       href="mailto:neymarilopez01@gmail.com?subject=Game%20Idea%20for%20Loxton%20Studios">
+      SUBMIT A GAME IDEA →
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      LOXTON <span>STUDIOS</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#news">Announcements</a>
+      <a href="#creator">Founder</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 Loxton Studios. All rights reserved.
+    Founded by Jeanney Lopez.
+  </div>
+</footer>
+
+</body>
+</html>
